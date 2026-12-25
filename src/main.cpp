@@ -5,31 +5,31 @@
 using namespace std;
 
 class Cache {
+     private:
+          unordered_map<string, string> srvj;
+
      public: 
           void add(const string& key, const string&value ) {
-               data_[key] = value;
+               srvj[key] = value;
           }
           bool get(const string& key, string& output) {
-               auto it = data_.find(key);
-               if (it == data_.end()){
+               auto it = srvj.find(key);
+               if (it == srvj.end()){
                     return false;
                }
                output = it->second;
                return true;
           }
           void remove(const string& key){
-               auto it = data_.find(key);
-               if (it != data_.end()){
-                    data_.erase(it);
+               auto it = srvj.find(key);
+               if (it != srvj.end()){
+                    srvj.erase(it);
                }
           }
           void size(){
-               auto it = data_.size();
+               auto it = srvj.size();
                cout << it ;
           }
-
-     private:
-          unordered_map<string, string> data_;
 };
 
 int main(){
