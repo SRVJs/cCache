@@ -17,6 +17,16 @@ class Cache {
                output = it->second;
                return true;
           }
+          void remove(const string& key){
+               auto it = data_.find(key);
+               if (it != data_.end()){
+                    data_.erase(it);
+               }
+          }
+          void size(){
+               auto it = data_.size();
+               cout << it ;
+          }
 
      private:
           unordered_map<string, string> data_;
@@ -29,6 +39,11 @@ int main(){
 
      string value;
      if (cache.get("user:1", value)){
-          cout<<value;
+          cout<<value<< "\n";
      }
+     cache.size();  
+
+     cache.remove("user:1");
+     cache.size();  
+
 }
